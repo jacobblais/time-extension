@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="#06b6d4" stroke-width="2" />
+          <path d="M12 6v6l4 2" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <h1>Time Tracker</h1>
+      </div>
+      <div class="total-time" id="totalTime">0h 0m</div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="main-content" id="mainContent">
+
+      <!-- ========================================== -->
+      <!-- TAB: Overview                              -->
+      <!-- ========================================== -->
+      <div class="tab-view active" id="viewOverview">
+        <!-- Toggle -->
+        <div class="toggle-container">
+          <button class="toggle-btn active" data-view="today">Today</button>
+          <button class="toggle-btn" data-view="allTime">All Time</button>
+          <div class="toggle-slider" id="toggleSlider"></div>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-container" id="chartContainer">
+          <canvas id="timeChart" width="200" height="200"></canvas>
+          <div id="chartTooltip" class="chart-tooltip hidden"></div>
+        </div>
+
+        <!-- Main Site List -->
+        <div class="site-list" id="siteList">
+          <div class="empty-state" id="emptyStateOverview">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+            <p>No browsing data yet</p>
+            <span>Start browsing to see your stats</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB: Pinned                                -->
+      <!-- ========================================== -->
+      <div class="tab-view" id="viewPinned">
+        <h2 class="view-title">Pinned Sites</h2>
+        <div class="site-list" id="pinnedList">
+          <div class="empty-state" id="emptyStatePinned">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26" />
+            </svg>
+            <p>No pinned sites</p>
+            <span>Click the star icon on any site to pin it here</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB: Settings                              -->
+      <!-- ========================================== -->
+      <div class="tab-view" id="viewSettings">
+        <h2 class="view-title">Settings</h2>
+        <div class="settings-list">
+          <div class="setting-item danger">
+            <div class="setting-info">
+              <h3>Clear Data</h3>
+              <p>Permanently delete all tracked time data.</p>
+            </div>
+            <button id="clearBtn" class="clear-btn">Clear</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9"></rect>
+          <rect x="14" y="3" width="7" height="5"></rect>
+          <rect x="14" y="12" width="7" height="9"></rect>
+          <rect x="3" y="16" width="7" height="5"></rect>
+        </svg>
+        <span>Overview</span>
+      </button>
+      <button class="nav-btn" data-tab="pinned">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26" />
+        </svg>
+        <span>Pinned</span>
+      </button>
+      <button class="nav-btn" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <!-- Overlay: Site Detail View -->
+    <div class="site-detail-overlay" id="siteDetailOverlay">
+      <div class="detail-container">
+        <!-- Header -->
+        <div class="detail-header">
+          <button class="back-btn" id="detailBackBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span>Back</span>
+          </button>
+          <div class="detail-site-info">
+            <div class="detail-favicon" id="detailFavicon"></div>
+            <span class="detail-domain" id="detailDomain"></span>
+          </div>
+          <button class="pin-btn" id="detailPinBtn" title="Pin site">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Line Chart -->
+        <div class="line-chart-container">
+          <canvas id="lineChart"></canvas>
+          <div id="lineChartTooltip" class="line-chart-tooltip hidden"></div>
+        </div>
+
+        <!-- Stats -->
+        <div class="detail-stats" id="detailStats"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal">
+      <h3>Clear All Data?</h3>
+      <p>This will permanently delete all your tracking data.</p>
+      <div class="modal-actions">
+        <button class="modal-btn cancel" id="cancelClear">Cancel</button>
+        <button class="modal-btn confirm" id="confirmClear">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
